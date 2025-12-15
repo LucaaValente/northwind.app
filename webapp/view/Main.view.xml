@@ -1,0 +1,35 @@
+<mvc:View controllerName="northwind.sample.controller.Main"
+    xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:smartTable="sap.ui.comp.smarttable"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <Page id="page" title="{i18n>title}">
+    <content>
+			<smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="Products" persistencyKey="SmartFilter_Explored" >
+				
+                <smartFilterBar:controlConfiguration>
+
+                    <smartFilterBar:ControlConfiguration 
+                        key="ProductID" visibleInAdvancedArea="true"/>
+                    <smartFilterBar:ControlConfiguration 
+                        key="ProductName" visibleInAdvancedArea="true"/>
+                    <smartFilterBar:ControlConfiguration 
+                        key="UnitPrice" visibleInAdvancedArea="true"/>
+
+                </smartFilterBar:controlConfiguration>
+                <smartFilterBar:layoutData>
+				</smartFilterBar:layoutData>
+			</smartFilterBar:SmartFilterBar>
+			<smartTable:SmartTable id="LineItemsSmartTable" entitySet="Products" smartFilterId="smartFilterBar" tableType="Table" 
+                enableExport="true" beforeExport="onBeforeExport" useVariantManagement="true" useTablePersonalisation="true" header="Line Items" 
+                showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true" class="sapUiResponsiveContentPadding" 
+                enableAutoColumnWidth="true" editTogglable="true" app:useSmartToggle="true" initiallyVisibleFields="CategoryID,Discontinued,ProductID,ProductName,QuantityPerUnit,ReorderLevel,SupplierID,UnitPrice,UnitsInStock,UnitsOnOrder">
+				<smartTable:layoutData>
+					<FlexItemData growFactor="1" baseSize="0%"/>
+				</smartTable:layoutData>
+			</smartTable:SmartTable>
+            </content>
+    </Page>
+</mvc:View>
