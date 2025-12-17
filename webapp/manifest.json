@@ -49,7 +49,9 @@
       "minUI5Version": "1.143.2",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.f": {},          
+        "sap.ui.comp": {}
       }
     },
     "contentDensities": {
@@ -79,8 +81,8 @@
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
-        "controlAggregation": "pages",
-        "controlId": "app",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "flexID",
         "transition": "slide",
         "type": "View",
         "viewType": "XML",
@@ -89,25 +91,25 @@
         "viewPath": "northwind.sample.view"
       },
       "routes": [
-        {
-          "name": "RouteMain",
-          "pattern": ":?query:",
-          "target": [
-            "TargetMain"
-          ]
-        }
+        { "name": "master", "pattern": "", "target": ["master"] },
+        { "name": "detail", "pattern": "detail/{id}", "target": ["master","detail"] }
       ],
       "targets": {
-        "TargetMain": {
-          "id": "Main",
-          "name": "Main"
-        }
+        "master": {
+          "viewName": "Main", "viewId": "Main",
+          "controlAggregation": "beginColumnPages"
+        },
+
+        "detail": {
+          "viewName": "Detail", "viewId": "Detail",
+          "controlAggregation": "midColumnPages"
+        }    
       }
     },
     "rootView": {
       "viewName": "northwind.sample.view.App",
       "type": "XML",
-      "id": "App",
+      "id": "app",
       "async": true
     }
   },

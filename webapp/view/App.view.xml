@@ -1,7 +1,11 @@
 <mvc:View controllerName="northwind.sample.controller.App"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <App id="app">
-    </App>
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+    <App id= "app"> 
+    <f:FlexibleColumnLayout
+        id="flexID"
+        layout="{layoutMod>/layout}"/>
+        </App>
 </mvc:View>

@@ -1,7 +1,8 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "northwind/sample/model/models"
-], (UIComponent, models) => {
+    "northwind/sample/model/models",
+    "sap/ui/model/json/JSONModel" 
+], (UIComponent, models, JSONModel) => {
     "use strict";
 
     return UIComponent.extend("northwind.sample.Component", {
@@ -18,6 +19,8 @@ sap.ui.define([
 
             // set the device model
             this.setModel(models.createDeviceModel(), "device");
+
+            this.setModel(new JSONModel({ layout: "OneColumn"}), "layoutMod");
 
             // enable routing
             this.getRouter().initialize();

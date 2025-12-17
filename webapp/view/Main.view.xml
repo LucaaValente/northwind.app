@@ -1,4 +1,5 @@
-<mvc:View controllerName="northwind.sample.controller.Main"
+<mvc:View 
+    controllerName="northwind.sample.controller.Main"
     xmlns="sap.m"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
@@ -10,23 +11,36 @@
 			<smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="Products" persistencyKey="SmartFilter_Explored" >
 				
                 <smartFilterBar:controlConfiguration>
-
                     <smartFilterBar:ControlConfiguration 
                         key="ProductID" visibleInAdvancedArea="true"/>
                     <smartFilterBar:ControlConfiguration 
                         key="ProductName" visibleInAdvancedArea="true"/>
                     <smartFilterBar:ControlConfiguration 
                         key="UnitPrice" visibleInAdvancedArea="true"/>
-
                 </smartFilterBar:controlConfiguration>
                 <smartFilterBar:layoutData>
 				</smartFilterBar:layoutData>
 			</smartFilterBar:SmartFilterBar>
+
 			<smartTable:SmartTable id="LineItemsSmartTable" entitySet="Products" smartFilterId="smartFilterBar" tableType="Table" 
                 enableExport="true" beforeExport="onBeforeExport" useVariantManagement="true" useTablePersonalisation="true" header="Line Items" 
                 showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true" class="sapUiResponsiveContentPadding" 
                 enableAutoColumnWidth="true" editTogglable="true" app:useSmartToggle="true" initiallyVisibleFields="CategoryID,Discontinued,ProductID,ProductName,QuantityPerUnit,ReorderLevel,SupplierID,UnitPrice,UnitsInStock,UnitsOnOrder">
-				<smartTable:layoutData>
+				<Table
+                    alternateRowColors="true"
+                    sticky="ColumnHeaders,HeaderToolbar">
+                    <!-- Header -->
+                    <!-- Data -->
+                    <items>
+                        <ColumnListItem
+                            id="idColumnListItem"
+                            type="Navigation"
+                            press="onColumnListItemPress">
+                            <cells />
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                <smartTable:layoutData>
 					<FlexItemData growFactor="1" baseSize="0%"/>
 				</smartTable:layoutData>
 			</smartTable:SmartTable>

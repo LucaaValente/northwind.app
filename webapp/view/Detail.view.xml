@@ -1,0 +1,63 @@
+<mvc:View 
+    displayBlock="true" 
+    controllerName="northwind.sample.controller.detail"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <f:DynamicPage id="dynamicPageId" showFooter="true">
+        
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{ProductName}" level="H1"/>
+                </f:heading>
+                <f:expandedContent>
+                    <Label text="ID del Producto: {ProductID}"/>
+                </f:expandedContent>
+                <f:navigationActions>
+                    <Button
+                        icon="sap-icon://decline" 
+                        type="Transparent" 
+                        press="onCloseDetail" />
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <f:content>
+                    <VBox>
+                        <Label text="Proveedor ID:"/>
+                        <Text text="{SupplierID}"/>
+                    </VBox>
+                    <VBox>
+                        <Label text="Categoría ID:"/>
+                        <Text text="{CategoryID}"/>
+                    </VBox>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+                <Title text="Detalles de Precio" titleStyle="H3"/>
+                
+                <HBox alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Precio Unitario:" class="sapUiSmallMarginEnd"/>
+                    <ObjectStatus 
+                        text="{UnitPrice}" 
+                        state="Success" 
+                        icon="sap-icon://money-bills"
+                        inverted="true" />
+                </HBox>
+                
+                <HBox alignItems="Center" class="sapUiSmallMarginTop">
+                    <Label text="Unidades en Stock:" class="sapUiSmallMarginEnd"/>
+                    <Text text="{UnitsInStock}" />
+                </HBox>
+            </VBox>
+        </f:content>
+
+    </f:DynamicPage>
+</mvc:View>
